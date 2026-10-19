@@ -1,25 +1,26 @@
 class Solution {
 public:
     int calPoints(vector<string>& operations) {
-    stack<int> st;
-    for(string op: operations){
-        if(op =="C") st.pop();
-        else if(op =="D"  ) st.push(2*(st.top()));
-        else if(op =="+" ){
-            int top=st.top();
-            st.pop();
-            int sum=top+st.top();
-            st.push(top);
-            st.push(sum);
-
+        stack<int> st;
+        int record=0;
+        for( string op:operations){
+            if(op=="C") st.pop();
+            else if(op=="D") st.push(2*st.top());
+            else if(op=="+"){
+                int a=st.top();
+                st.pop();
+                int sum=a+st.top();
+                st.push(a);
+                st.push(sum);
+            }
+            else st.push(stoi(op));
         }
-else st.push(stoi(op));
-    }
-    int score=0;
-    while(st.size()>0){
-        score+=st.top();
-        st.pop();
-    }
-    return score;
+while(st.size()>0){
+    
+    record=record+st.top();
+   st.pop();
+}
+return record;
+
     }
 };
