@@ -11,13 +11,35 @@
  */
 class Solution {
 public:
+bool ans;
 int levels(TreeNode* root){
     if(root==NULL) return 0;
-    return 1+ max(levels(root->left),levels(root->right));
+    int leftLevels=levels(root->left);
+    int rightLevels=levels(root->right);
+    if(abs(leftLevels-rightLevels)>1) ans=false;
+    return 1+ max(leftLevels,rightLevels);
 }
  bool isBalanced(TreeNode* root) {
-    if(root==NULL) return true;
-        if(abs(levels(root->left)-levels(root->right))>1) return false;
-        return isBalanced(root->left) && isBalanced(root->right);
+ans=true;
+levels(root);
+return ans;
     }
 };
+
+
+
+
+
+//METHOD 1
+// class Solution {
+// public:
+// int levels(TreeNode* root){
+//     if(root==NULL) return 0;
+//     return 1+ max(levels(root->left),levels(root->right));
+// }
+//  bool isBalanced(TreeNode* root) {
+//     if(root==NULL) return true;
+//         if(abs(levels(root->left)-levels(root->right))>1) return false;
+//         return isBalanced(root->left) && isBalanced(root->right);
+//     }
+// };
