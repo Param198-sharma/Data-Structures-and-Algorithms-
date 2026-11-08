@@ -27,7 +27,9 @@ public:
     }
     bool isSymmetric(TreeNode* root) {
         invertTree(root->left);
-        return isSameTree(root->left,root->right);
+        bool ans= isSameTree(root->left,root->right);
+        invertTree(root->left);
+        return ans;
         
     }
 };
