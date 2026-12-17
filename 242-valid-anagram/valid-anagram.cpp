@@ -6,6 +6,7 @@ public:
             map[ch]++;
         }
         for(char ch:t){
+            if(!map.contains(ch)) return false;
             map[ch]--;
             if(map[ch]==0) map.erase(ch);
         }
