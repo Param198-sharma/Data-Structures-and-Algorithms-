@@ -18,6 +18,7 @@ class Solution {
             if(temp->data==key) return true;
             temp=temp->next;
         }
+        
         return false;
     }
 };
